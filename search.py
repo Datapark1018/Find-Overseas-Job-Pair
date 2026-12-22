@@ -1,13 +1,3 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = [
-#     "numpy", "pandas", "rank-bm25", "scikit-learn", "sentence-transformers>=5.1,<7",
-#     "langchain-ollama", "matplotlib", "seaborn", "python-dotenv", "requests", "tqdm",
-# ]
-# ///
-
-"""NCS 직무별 O*NET 검색. 저장된 단계를 재사용하며 --refresh로 전체 갱신한다."""
-
 import argparse
 import hashlib
 import json
