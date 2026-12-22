@@ -1,0 +1,6 @@
+﻿ncs_code,ncs_title_ko,rrf_top1,reranker_top1,top1_changed,spearman_at_20,kendall_tau_at_20,jaccard_at_3,top1_consensus_at_20,bge_gap_1_2,bge_gap_3_4,rrf_stability_at_3
+SVC201600028,해외법인설립관리,Management Analysts,Financial Managers,True,-0.07518796992481201,-0.0736842105263158,0.2,0,0.7748844000000001,0.39096639999999994,0.8333333333333334
+SVC201600029,해외취업관리,Administrative Services Managers,Training and Development Managers,True,0.18045112781954886,0.11578947368421053,0.0,1,0.04798350000000007,0.44746977,0.5
+SVC201700121,산학협력관리,Information Technology Project Managers,Industrial Production Managers,True,0.22857142857142856,0.1473684210526316,0.2,1,0.24753154999999993,1.7712868999999998,0.6666666666666666
+SVC201800092,공적개발원조사업관리,Information Technology Project Managers,Training and Development Managers,True,0.1744360902255639,0.1473684210526316,0.5,2,1.5071593,0.130919,1.0
+SVC201800093,프로젝트관리,Information Technology Project Managers,Project Management Specialists,True,0.32481203007518794,0.24210526315789474,0.5,3,0.3903487000000001,1.0044849999999999,1.0

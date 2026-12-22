@@ -1,0 +1,47 @@
+{
+  "ncs_jobs": {
+    "inputs": {
+      "source": "e6b1f04644cf42ee0701c8495af041af3b79cd0aeb2a043e6d4d3bb67ab1a30d",
+      "preprocess": "439bdee1b84e97023ebfed5a9dfb0fd89219edcf6d46c4bb37fa88baf89ac0be",
+      "postprocess": "330e93772f8a59c77f778d74d94c592f5c36098b4e07c7aa136ded2806b9ec83",
+      "translator": "qwen3.5:9b-q8_0"
+    },
+    "sha256": "d83b86e0b7cfab227f3d43d1aaca288d8e8b512eb64f9c8189c919520ddf58b3"
+  },
+  "hybrid_scores": {
+    "inputs": {
+      "ncs": "d83b86e0b7cfab227f3d43d1aaca288d8e8b512eb64f9c8189c919520ddf58b3",
+      "onet": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+      "preprocess": "468d31941530157a920dc45c220aaef1f596f2cd54cde8694b9651ef17bb5e66",
+      "models": [
+        "BM25Okapi",
+        "intfloat/e5-large-v2",
+        "TechWolf/JobBERT-v2"
+      ],
+      "rrf_k": 60
+    },
+    "sha256": "274eaefcb3324e17311ea85b1e7957be966dd867d8bc50efb3abd1b2befa6942"
+  },
+  "reranked_top20": {
+    "inputs": {
+      "hybrid": "274eaefcb3324e17311ea85b1e7957be966dd867d8bc50efb3abd1b2befa6942",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "top_k": 20,
+      "text_fields": [
+        "job_title",
+        "job_description"
+      ],
+      "score": "logit"
+    },
+    "sha256": "fa6170740cf31833c3aca4020ec1ebcdc13ee4d011bee505c3dc17d047efc341"
+  },
+  "metrics": {
+    "scope": "직무별 순위 변화와 합의도 지표다. 정답 기반 정확도나 적합 확률을 나타내지 않는다.",
+    "rank_change": "RRF 순위에서 BGE 순위를 뺀 값. 양수는 순위 상승.",
+    "spearman_at_20 / kendall_tau_at_20": "같은 후보 20개의 RRF 순위와 BGE 순위 간 상관계수.",
+    "jaccard_at_3": "재정렬 전후 상위 3개 후보의 교집합 크기를 합집합 크기로 나눈 값.",
+    "top1_consensus_at_20": "BGE 1위를 각자 상위 20개에 포함한 검색 모델 수(0~3).",
+    "bge_gap_1_2 / bge_gap_3_4": "BGE 원시 점수(logit) 기준 1·2위와 3·4위 간 차이.",
+    "rrf_stability_at_3": "세 검색 모델의 가중치를 한 번에 하나씩 2배로 바꾸고, 원래 RRF 상위 3개와 비교한 Jaccard 평균."
+  }
+}
